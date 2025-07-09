@@ -1,0 +1,19 @@
+# Wisc PhD Dissertation Template
+
+Doctoral dissertation template for the Univeristy of Wisconsin--Madison. This is an improved template from this original template by William Benton: [https://github.com/willb/wi-thesis-template](https://github.com/willb/wi-thesis-template).
+
+Several things were modified from the original template, including but not limited to:
+
+* Better font -- uses Linux Libertine, the ACM default (so no more ugly number '5's)
+* Better page margin -- smaller margins but within requirement (which look better)
+* Better organization of source files
+* Better title page formatting (but still following the requirements exactly)
+* Various helper definitions and macros
+
+This template has been tested through the Computer Sciences department's deposit process, but should also work universally across the graduate school.
+
+---
+
+Composed by [Guanzhou Hu](https://josehu.com) @ 2025
+
+Original Copyright by William C. Benton
