@@ -12,6 +12,8 @@ Several things were modified from the original template, including but not limit
 
 This template has been tested through the Computer Sciences department's deposit process, but should also work universally across the graduate school.
 
+See here for an example end product: [https://www.josehu.com/assets/file/Dissertation.pdf](https://www.josehu.com/assets/file/Dissertation.pdf).
+
 ---
 
 Composed by [Guanzhou Hu](https://josehu.com) @ 2025
