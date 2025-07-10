@@ -1,6 +1,6 @@
 # Wisc PhD Dissertation Template
 
-Doctoral dissertation template for the Univeristy of Wisconsin--Madison. This is an improved template from this original template by William Benton: [https://github.com/willb/wi-thesis-template](https://github.com/willb/wi-thesis-template).
+Doctoral dissertation template for the Univeristy of Wisconsin--Madison. This is an improved template modified from the original template by William Benton: [https://github.com/willb/wi-thesis-template](https://github.com/willb/wi-thesis-template).
 
 Several things were modified from the original template, including but not limited to:
 
@@ -10,7 +10,7 @@ Several things were modified from the original template, including but not limit
 * Better title page formatting (but still following the requirements exactly)
 * Various helper definitions and macros
 
-This template has been tested through the Computer Sciences department's deposit process, but should also work universally across the graduate school.
+This template has been tested through the Computer Sciences department's deposit process, but should also work universally across the graduate school. You can find the formatting guideline this template follows at: [https://grad.wisc.edu/wp-content/uploads/sites/329/2023/04/Formatting-Requirements-for-your-Doctoral-Dissertation.pdf](https://grad.wisc.edu/wp-content/uploads/sites/329/2023/04/Formatting-Requirements-for-your-Doctoral-Dissertation.pdf).
 
 See here for an example end product: [https://www.josehu.com/assets/file/Dissertation.pdf](https://www.josehu.com/assets/file/Dissertation.pdf).
 
