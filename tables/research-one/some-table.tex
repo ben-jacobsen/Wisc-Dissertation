@@ -1,23 +1,24 @@
 \begin{table}[t]
     \centering
-    
-    \begin{tabular}{c|c|c}
-        \hline \hline
+
+    \floatcapnodot{Some bold caption without trailing dot}{so the descriptive text continues in the same sentence which could be useful.}
+    \label{tab:research-one:some-table}
+
+    %% Say which rows and columns are headers. Screen readers then announce the
+    %% matching headers along with each cell. Avoid merged and empty cells.
+    \tagpdfsetup{table/header-rows={1}, table/header-columns={1}}
+    \begin{tabular}{lll}
+        \toprule
             \textbf{System} &
-            Features &
-            Performance \\
-        \hline \hline
+            \textbf{Features} &
+            \textbf{Performance} \\
+        \midrule
             Ours &
             Many &
             Good \\
-        \hline
             Existing &
             Few &
             Poor \\
-        \hline \hline
+        \bottomrule
     \end{tabular}
-
-    \floatcapnodot{Some bold caption without trailing dot}{so the descriptive text continues in the same sentence which could be useful.}
-    
-    \label{tab:research-one:some-table}
 \end{table}

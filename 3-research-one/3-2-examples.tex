@@ -1,0 +1,55 @@
+\section{Accessible Building Blocks}
+\label{sec:research-one:examples}
+
+This section shows accessible versions of other common elements. Figure~\ref{fig:research-one:subfigures} has two parts, Figure~\ref{fig:research-one:request} and Figure~\ref{fig:research-one:reply}.
+
+\input{figures/research-one/some-subfigures}
+
+
+\subsection{Math}
+
+Ordinary \LaTeX{} math is converted for screen readers automatically, both inline, as in $n \geq 2f + 1$, and displayed:
+\begin{equation}
+    \sum_{i=1}^{n} i = \frac{n(n+1)}{2}.
+    \label{eq:research-one:sum}
+\end{equation}
+
+\begin{theorem}
+Any two majorities $A, B \subseteq S$ intersect.
+\end{theorem}
+
+\begin{proof}
+Otherwise $|A| + |B| > |S|$ while $A \cap B = \emptyset$, a contradiction.
+\end{proof}
+
+
+\subsection{Code and Algorithms}
+
+Algorithm~\ref{alg:research-one:gcd} is typeset as pseudocode. Source code goes in a \texttt{verbatim} environment:
+
+\begin{verbatim}
+def gcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+\end{verbatim}
+
+\begin{algorithm}[t]
+    \caption{Greatest common divisor}
+    \label{alg:research-one:gcd}
+    \begin{algorithmic}[1]
+        \Require integers $a, b \geq 0$
+        \While{$b \neq 0$}
+            \State $(a, b) \gets (b, a \bmod b)$
+        \EndWhile
+        \State \Return $a$
+    \end{algorithmic}
+\end{algorithm}
+
+
+\subsection{Lists and Links}
+
+\begin{itemize}
+    \item Use real list environments, not manual bullets or numbers.
+    \item Give links descriptive text, such as the \href{https://digitalaccessibility.wisc.edu/make-it-accessible/}{UW--Madison accessibility guide}.
+\end{itemize}

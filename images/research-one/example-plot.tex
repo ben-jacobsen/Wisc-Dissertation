@@ -1,0 +1,26 @@
+% Source of example-plot.pdf. Rebuild with: lualatex example-plot.tex
+% The two categories differ in shape as well as color, so the plot still works
+% in grayscale and for readers with color vision deficiencies.
+\documentclass{standalone}
+\usepackage{fontspec}
+\setmainfont{LibertinusSans}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\begin{document}
+\begin{tikzpicture}[x=0.36pt,y=-0.36pt,
+    possible/.style={circle,draw=black,fill=white,thick,minimum size=9pt,inner sep=0pt},
+    candidate/.style={diamond,draw=black,fill={rgb,255:red,0;green,90;blue,160},thick,
+        minimum size=12pt,inner sep=0pt}]
+    \draw[-{Stealth[length=8pt]},very thick] (50,380) -- (50,5);
+    \draw[-{Stealth[length=8pt]},very thick] (50,380) -- (600,380);
+    \foreach \x/\y in {121/335,145/267,202/197,252/289,307/166,331/267,377/219,389/156,450/173}
+        \node[possible] at (\x,\y) {};
+    \foreach \x/\y in {80/247,132/176,263/127,436/100,511/70}
+        \node[candidate] at (\x,\y) {};
+    \node[rotate=90,font=\bfseries] at (22,200) {Performance};
+    \node[font=\bfseries] at (320,410) {Connectivity Requirement};
+    \node at (320,454) {(for SMR, inverse to severity of failures)};
+    \node[possible,label=right:Possible Configuration] at (652,158) {};
+    \node[candidate,label=right:Candidate Configuration] at (652,214) {};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,28 @@
+\begin{figure}[t]
+    \centering
+
+    %% TikZ pictures take alt text in the same way as images.
+    \begin{subfigure}{0.45\textwidth}
+        \begin{tikzpicture}[alt={A client sends a request to a server.}]
+            \node[draw] (c) {Client};
+            \node[draw,right=2cm of c.east,anchor=west] (s) {Server};
+            \draw[-{Stealth}] (c) -- (s);
+        \end{tikzpicture}
+        \caption{Request}
+        \label{fig:research-one:request}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \begin{tikzpicture}[alt={The server sends a reply to the client.}]
+            \node[draw] (c) {Client};
+            \node[draw,right=2cm of c.east,anchor=west] (s) {Server};
+            \draw[-{Stealth}] (s) -- (c);
+        \end{tikzpicture}
+        \caption{Reply}
+        \label{fig:research-one:reply}
+    \end{subfigure}
+
+    \floatcap{A figure with two parts}{Each part has its own alt text.}
+
+    \label{fig:research-one:subfigures}
+\end{figure}

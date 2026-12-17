@@ -1,4 +1,4 @@
-%!TEX TS-program = pdflatex
+%!TEX program = lualatex
 %
 % This is an improved dissertation template that satisfies the formatting requirements
 % by the Computer Sciences department and the graduate school at UW--Madison.
@@ -25,27 +25,29 @@
 % (like your dissertation).
 %
 
-\documentclass[12pt,oneside,letterpaper]{memoir}
+%% ACCESSIBILITY SETTINGS -- these must come before \documentclass.
+%% To compile faster while drafting, change tagging=on to tagging=off, but always
+%% submit a version compiled with tagging=on.
+\DocumentMetadata{
+    lang          = en-US,      % main language of your dissertation
+    pdfstandard   = ua-2,       % accessible PDF (PDF/UA-2)
+    pdfstandard   = a-4f,       % archival PDF
+    tagging-setup = {math/setup={mathml-SE,mathml-AF}},
+    tagging       = on,         % keep this line last, or "off" has no effect
+}
 
-\setlrmarginsandblock{1.2in}{1.2in}{*}   % left/right
-\setulmarginsandblock{1.4in}{1.4in}{*}   % upper/lower
-\checkandfixthelayout                % calculates the typeblock
-
-\setsecnumdepth{subsubsection}  % otherwise subsecs & subsubsecs won't have preceding numbers
-\maxtocdepth{subsection}        % otherwise subsecs won't appear in ToC
+\documentclass[12pt,oneside,letterpaper]{report}
 
 \input{defs/preamble}       % all preambles go here
 \input{defs/thesisdefs}     % all definitions related to thesis formatting components
 \input{defs/customdefs}     % all your custom definitions such as system names
-
-\clearpage\pagenumbering{roman}     % roman page numbering until the first main chapter
 
 %% Title page elements definitions -- CHANGE TO YOURS:
 \title{My Awesome Dissertation Research Title}
 \author{Bucky B. Badger}
 \department{Computer Sciences}
 \date{2025}
-\defensedate{June 30th, 2025}
+\defensedate{06/30/2025}   % MM/DD/YYYY
 \committee{
     Jane Doe, Professor, Computer Sciences\\
     John Doe, Professor, Computer Sciences\\
@@ -59,12 +61,6 @@
 %% Uncomment the following if your .bib contains references that you will not 
 %% explicitly cite, but that should be in the final bibliography:
 % \nocite{*}
-
-\ifpdf
-\DeclareGraphicsExtensions{.pdf, .jpg, .tif}
-\else
-\DeclareGraphicsExtensions{.eps, .jpg}
-\fi
 
 \maketitle
 
@@ -86,7 +82,7 @@
 \end{appendices}
 
 %% Bibliography:
-\bibliographystyle{plain}
+\bibliographystyle{plainnat}
 \bibliography{references}
 
 \end{document}

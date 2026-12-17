@@ -1,30 +1,32 @@
 %% Custom definitions for the technical content
 
-\newcommand{\todo}[1]{\textcolor{red}{TODO: #1}\xspace}
-\newcommand{\note}[1]{\textcolor{blue}{NOTE: #1}\xspace}
-\newcommand{\revise}[1]{\textcolor{blue}{#1}\xspace}
+%% Colors chosen for a contrast of at least 4.5:1 on white (WCAG 2.1 AA)
+\definecolor{todocolor}{HTML}{B00000}
+\definecolor{notecolor}{HTML}{0000C0}
+
+\newcommand{\todo}[1]{\textcolor{todocolor}{TODO: #1}\xspace}
+\newcommand{\note}[1]{\textcolor{notecolor}{NOTE: #1}\xspace}
+\newcommand{\revise}[1]{\textcolor{notecolor}{#1}\xspace}
 
 \newcommand{\oursystem}{\textsc{SystemName}\xspace}
 
-\newcommand{\paratitle}[1]{\vspace{5pt}\noindent\textbf{#1}.}
-\newcommand{\paratitlenodot}[1]{\vspace{5pt}\noindent\textbf{#1}}
+%% Run-in titles. These are real headings, so screen reader users can jump to
+%% them; the heading level follows from where they are used.
+\newcommand{\paratitle}[1]{\runinheading{#1.}}
+\newcommand{\paratitlenodot}[1]{\runinheading{#1}}
 
-\newcommand*\circleb[1]{\tikz[baseline=(char.base)]{
+%% Circled numbers, read aloud as "(1)"
+\newcommand*\circleb[1]{\tikz[baseline=(char.base),actualtext={(#1)}]{
     \node[shape=circle,fill,inner sep=.5pt](char){\textcolor{white}{\small #1}};}}
-\newcommand*\circlew[1]{\tikz[baseline=(char.base)]{
+\newcommand*\circlew[1]{\tikz[baseline=(char.base),actualtext={(#1)}]{
     \node[shape=circle,draw,inner sep=.5pt](char){\textcolor{black}{\small #1}};}}
 
 \newcommand{\floatcap}[2]{\caption{\textbf{#1.} \textit{#2}}}
 \newcommand{\floatcapnodot}[2]{\caption{\textbf{#1} \textit{#2}}}
 
-\newcommand{\thesisfootnote}[1]{\footnote{\small #1}}
+\newcommand{\thesisfootnote}[1]{\footnote{#1}}
 
-\newmdenv[  % reduce quote margins
-    leftmargin=0.6em,
-    rightmargin=0.6em,
-    innerleftmargin=0.4em,
-    innerrightmargin=0.4em,
-    skipabove=1em,
-    skipbelow=0.2em,
-    linewidth=0pt,
-]{tightquote}
+%% Single-spaced block quote: \begin{tightquote} ... \end{tightquote}
+\newenvironment{tightquote}
+    {\begin{quote}\setstretch{1}}
+    {\end{quote}}

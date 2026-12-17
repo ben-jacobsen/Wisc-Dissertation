@@ -1,166 +1,95 @@
-%% Preambles: package, settings, and stuff
+%% Preamble: packages and settings
+%%
+%% ACCESSIBILITY: before adding a package, check whether it works with tagging:
+%%   https://latex3.github.io/tagging-project/tagging-status/
+%% The README lists replacements for common packages that do not.
 
-\DisemulatePackage{setspace}
-\usepackage[onehalfspacing]{setspace}
+%% Page layout. Page numbers sit in the upper right corner, about 1in from the top.
+\usepackage[letterpaper,hmargin=1.2in,vmargin=1.4in,headheight=15pt,headsep=22pt]{geometry}
 
-%% Feel free to add more or remove packages and settings below...
+%% The Graduate School requires double-spaced main text.
+\usepackage{setspace}
+\doublespacing
 
-\usepackage{amssymb}
+\setcounter{secnumdepth}{3}     % number down to subsubsections
+\setcounter{tocdepth}{2}        % list down to subsections in the ToC
+
+%% Math. unicode-math replaces amssymb, bm, latexsym, etc., and is what allows
+%% equations to be exported as MathML for screen readers. Load amsmath first.
 \usepackage{amsmath}
 \usepackage{amsthm}
-\usepackage{bm}
-\usepackage{wasysym}
-\usepackage{latexsym}
-\usepackage{centernot}
-\usepackage{ifthen}
+\usepackage{unicode-math}
+\providecommand{\bm}[1]{\symbfit{#1}}   % familiar shorthand for bold math
 
-\usepackage{chapterbib}
-\usepackage{cite}
+%% Fonts: Libertinus is the maintained OpenType successor of Linux Libertine.
+\setmainfont{LibertinusSerif}[
+    Extension      = .otf,
+    UprightFont    = *-Regular,
+    BoldFont       = *-Bold,
+    ItalicFont     = *-Italic,
+    BoldItalicFont = *-BoldItalic]
+\setsansfont{LibertinusSans}[
+    Extension      = .otf,
+    UprightFont    = *-Regular,
+    BoldFont       = *-Bold,
+    ItalicFont     = *-Italic]
+\setmonofont{lmmono10-regular.otf}[
+    BoldFont       = lmmonolt10-bold.otf,
+    ItalicFont     = lmmono10-italic.otf]
+\setmathfont{LibertinusMath-Regular.otf}
+\usepackage{microtype}
 
-\usepackage{xspace}
-\usepackage{bold-extra}
-\usepackage{graphbox}
-
-\usepackage{float}
+%% Figures, tables, and colors
+\usepackage{graphicx}
 \usepackage{array}
-\usepackage{makecell}
-\usepackage{multirow}
-\usepackage{adjustbox}
-\usepackage{changepage}
-
-\usepackage{color}
+\usepackage{booktabs}
+\usepackage{float}
+\setlength{\floatsep}{24pt plus 4pt minus 4pt}    % space between adjacent floats
 \usepackage[dvipsnames,table]{xcolor}
-
-\usepackage{listings}
-\usepackage{pdfpages}
-\usepackage{verbatim}
-\usepackage{minted}
-
-\usepackage{etoolbox}
-\makeatletter
-\preto{\@verbatim}{\topsep=1pt \partopsep=1pt}
-\makeatother
-
-\usepackage{enumitem}
-\SetLabelAlign{center}{\strut\smash{\parbox[t]\labelwidth{\centering#1}}}
-
-\usepackage[ruled,linesnumbered]{algorithm2e}
-\SetArgSty{textup}
-
-\usepackage{caption}
-\captionsetup{labelfont=bf,justification=justified,singlelinecheck=false}
-
-\usepackage[labelformat=simple]{subcaption}
-\renewcommand\thesubfigure{(\alph{subfigure})}
 
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric}
 \usetikzlibrary{arrows.meta}
-\usetikzlibrary{graphs,quotes}
+\usetikzlibrary{graphs,quotes,positioning}
 
-\usepackage[framemethod=TikZ]{mdframed}
+%% Source code and pseudocode.
+%% Do not use listings or minted: with tagging on, listings loses the spaces
+%% between words and minted hides code from screen readers completely -- and the
+%% resulting PDF still passes automated validation!
+\usepackage{verbatim}           % also provides \verbatiminput{file}
+\usepackage[chapter]{algorithm}
+\usepackage{algpseudocode}
+\AddToHook{env/verbatim/begin}{\setstretch{1}}   % single-spaced code
 
-\IfFileExists{mathpartir.sty}{%
-\usepackage{mathpartir}%
-}{}
+\usepackage{etoolbox}
+\usepackage{xspace}
 
-\IfFileExists{listings.sty}{%
-\usepackage{listings}%
-}{}
+%% Citations (BibTeX). natbib also provides \citet, \citep, \citeauthor, ...
+\usepackage[numbers,sort&compress]{natbib}
 
-\usepackage{hyperref}
-\usepackage{url}
+%% Links, bookmarks, and PDF metadata (title and author come from main.tex)
 \usepackage{xurl}
+\usepackage[pdfusetitle]{hyperref}
+\hypersetup{hidelinks,bookmarksnumbered}
 
-%% Get rid of ugly borders around PDF hyperlinks:
-\hypersetup{pdfborder = 0 0 0}
+%% Page style: no running headers, only a page number in the upper right corner
+\usepackage{fancyhdr}
+\fancypagestyle{wisc}{%
+    \fancyhf{}%
+    \fancyhead[R]{\thepage}%
+    \renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}[wisc]{}  % also used by the first page of each chapter
+\pagestyle{wisc}
 
-%% If you want microtype:
-\IfFileExists{microtype.sty}{%
-\usepackage[protrusion=true,expansion=true,kerning,spacing=false]{microtype}%
-}{}
-
-%% Use ACM default font -- Libertine (much better than original):
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{pslatex}
-\RequirePackage[T1]{fontenc}
-\RequirePackage[tt=false, type1=true]{libertine}
-\RequirePackage[varqu]{zi4}
-\microtypecontext{spacing=nonfrench}
-
-%% Surround parts of graphics with box
-\usepackage{boxedminipage}
-
-%% If you want booktabs:
-\IfFileExists{booktabs.sty}{%
-\usepackage{booktabs}%
-}{}
-
-%% This is now the recommended way for checking for PDFLaTeX:
-\usepackage{ifpdf}
-
-\usepackage[T1]{eulervm}
-\renewcommand*\ttdefault{lmtt}
-
-\usepackage{graphicx}
-
-\usepackage{makeidx}
-\makeindex
-
-{\theoremstyle{plain}
-\newtheorem{thm}{Theorem}[chapter]
-\newtheorem{cor}[thm]{Corollary}
-\newtheorem{define}[thm]{Definition}
-\newtheorem{exmpl}[thm]{Example}
-}
-{\theoremstyle{remark}
-\newtheorem{rmk}[thm]{Remark}
-}
-
-%% If need custom theorem block styling:
-\newtheoremstyle{customsty1}
-{3pt}%
-{3pt}%
-{}% --- body font
-{}% --- indent amount
-{\bfseries}% --- Theorem head font
-{:}% --- Punctuation after head
-{.5em}% --- space after head
-{}% --- theorem head spec (can be left empty, meaning 'normal')
-
-{\theoremstyle{customsty1}  % define 'newtheorems' that use ``customsty1''
-}
-
-%% More styling stuff:
-\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
-\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
-
-\copypagestyle{chapter}{plain}
-\makeoddfoot{chapter}{}{}{}
-\makeevenhead{chapter}{\thepage}{}{}
-\makeoddhead{chapter}{}{}{\thepage}
-
-%% Bibliography stuff:
-\makeatletter
-\newenvironment{wb-bib}[1]{%
-  \chapter*{references}
-\ifnobibintoc\else 
-\phantomsection 
-\addcontentsline{toc}{chapter}{References} 
-\fi 
-\prebibhook
-  \begin{bibitemlist}{#1}}{\end{bibitemlist}\postbibhook}
-
-\AtBeginDocument{%
-  \@ifpackageloaded{natbib}{% natbib is loaded
-    \addtodef{\endthebibliography}{}{\vskip-\lastskip\postbibhook}
-    \@ifpackagewith{natbib}{sectionbib}{% with sectionbib option
-      \renewcommand{\bibsection}{\@memb@bsec}}%
-      {\renewcommand{\bibsection}{\@memb@bchap}}}%
-  {}
-  \@ifpackagewith{chapterbib}{sectionbib}{%
-    \renewcommand{\sectionbib}[2]{}
-    \renewcommand{\bibsection}{\@memb@bsec}}{}
-}
-\makeatother
+%% Tagging options that need a recent LaTeX release
+\IfDocumentMetadataT{%
+    \IfFormatAtLeastTF{2026-06-01}{%
+        % Read figures, tables, and algorithms aloud where they appear in the
+        % source, rather than all together at the end of the document:
+        \tagpdfsetup{float/here, float/new=algorithm}%
+    }{%
+        \PackageWarningNoLine{wisc-dissertation}{%
+            Your LaTeX release is older than 2026-06-01. Do not submit this\MessageBreak
+            PDF: screen readers will find all floats at the end.\MessageBreak
+            See "Building" in the README}%
+    }}

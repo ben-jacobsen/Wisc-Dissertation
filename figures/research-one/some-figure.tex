@@ -1,9 +1,17 @@
 \begin{figure}[t]
     \centering
-    
-    \includegraphics[width=0.75\textwidth]{images/research-one/example-plot.pdf}
+
+    %% Every image needs alt text saying what a reader should learn from it. Use
+    %% \includegraphics[artifact]{...} instead if an image is purely decorative.
+    \includegraphics[
+        width=0.75\textwidth,
+        alt={Scatter plot of performance against connectivity requirement.
+            Five candidate configurations form the upper-left edge of the
+            points, rising from low to high on both axes. Nine other possible
+            configurations all lie below that edge.}
+    ]{images/research-one/example-plot.pdf}
 
     \floatcap{Some bold main figure caption}{Some auxiliary description in the caption.}
-    
+
     \label{fig:research-one:some-figure}
 \end{figure}
